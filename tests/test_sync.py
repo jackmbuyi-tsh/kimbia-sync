@@ -72,11 +72,11 @@ def test_or_set_concurrent_add_survives_remove():
 def test_replicas_converge_after_offline_edits():
     clinic, server = Replica("clinic-1", FakeClock(1000)), Replica("server", FakeClock(2000))
     clinic.write("patient-7", "village", "Kisenso")
-    server.write("patient-7", "phone", "+243810000000")
+    server.write("patient-7", "status", "seen")
     clinic.write("patient-8", "village", "Ngaliema")
     sync(clinic, server)
     assert clinic.snapshot() == server.snapshot()
-    assert clinic.read("patient-7") == {"village": "Kisenso", "phone": "+243810000000"}
+    assert clinic.read("patient-7") == {"status": "seen", "village": "Kisenso"}
 
 
 @pytest.mark.parametrize("seed", range(10))
